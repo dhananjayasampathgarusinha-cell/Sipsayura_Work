@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ගණිතය - ධනංජය ගරුසිංහ | ගෙදර වැඩ පද්ධතිය</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Sinhala Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- PDF.js CDN for viewing PDFs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #f0fdf4;
+        }
+        .hidden-section {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-emerald-900 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="text-center sm:text-left">
+                <h1 class="text-xl sm:text-2xl font-bold tracking-wide">ගණිතය - ධනංජය ගරුසිංහ</h1>
+                <p class="text-emerald-200 text-xs sm:text-sm">දුරකථන: 0771450365 | ඔන්ලයින් ගෙදර වැඩ පරීක්ෂාව</p>
+            </div>
+            <div class="flex gap-2 bg-emerald-950 p-1 rounded-xl">
+                <button id="btnStudentTab" onclick="switchTab('student')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-600 text-white transition">
+                    ශිෂ්‍ය පිවිසුම
+                </button>
+                <button id="btnTeacherTab" onclick="switchTab('teacher')" class="px-4 py-2 rounded-lg text-sm font-semibold text-emerald-200 hover:text-white transition">
+                    ගුරු පාලක පුවරුව
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6">
+
+        <!-- ================= STUDENT VIEW ================= -->
+        <section id="studentSection" class="space-y-6">
+            <!-- Student Name & Grade Input Card -->
+            <div class="bg-white rounded-2xl shadow-md p-5 border border-emerald-100">
+                <h2 class="text-lg font-bold text-emerald-900 mb-4 flex items-center gap-2">
+                    <span>👨‍🎓</span> ඔබේ තොරතුරු ඇතුළත් කරන්න
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">ශ්‍රේණිය තෝරන්න</label>
+                        <select id="studentGradeSelect" onchange="renderStudentHomework()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            <option value="6">6 ශ්‍රේණිය</option>
+                            <option value="7">7 ශ්‍රේණිය</option>
+                            <option value="8">8 ශ්‍රේණිය</option>
+                            <option value="9">9 ශ්‍රේණිය</option>
+                            <option value="10">10 ශ්‍රේණිය</option>
+                            <option value="11">11 ශ්‍රේණිය (O/L)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">ශිෂ්‍යයාගේ නම</label>
+                        <input type="text" id="studentNameInput" oninput="saveStudentName()" placeholder="ඔබේ සම්පූර්ණ නම ටයිප් කරන්න..." class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Homework List for Selected Grade -->
+            <div>
+                <h3 class="text-md font-bold text-slate-700 mb-3">ලබා දී ඇති ගෙදර වැඩ පත්‍රිකා</h3>
+                <div id="studentHomeworkList" class="space-y-4">
+                    <!-- Dynamic Homework Cards will load here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TEACHER LOGIN VIEW ================= -->
+        <section id="teacherLoginSection" class="hidden-section max-w-md mx-auto mt-10">
+            <div class="bg-white rounded-2xl shadow-lg p-6 border border-emerald-100 text-center">
+                <div class="w-14 h-14 bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                    🔒
+                </div>
+                <h2 class="text-xl font-bold text-emerald-900 mb-1">ගුරු පාලක පුවරුව</h2>
+                <p class="text-sm text-slate-500 mb-5">පිවිසීම සඳහා රහස් අංකය (PIN) ඇතුළත් කරන්න (පෙරනිමි: 1234)</p>
+                <input type="password" id="teacherPinInput" maxlength="6" placeholder="****" class="w-full text-center text-2xl tracking-widest rounded-xl border border-slate-300 px-4 py-3 mb-4 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <button onclick="verifyTeacherPin()" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 rounded-xl transition">
+                    පිවිසෙන්න
+                </button>
+                <p id="pinErrorMsg" class="text-red-600 text-sm mt-3 hidden-section">වැරදි රහස් අංකයකි. නැවත උත්සාහ කරන්න.</p>
+            </div>
+        </section>
+
+        <!-- ================= TEACHER DASHBOARD VIEW ================= -->
+        <section id="teacherDashboardSection" class="hidden-section space-y-6">
+            <!-- Top Actions Bar -->
+            <div class="flex flex-wrap justify-between items-center gap-3 bg-white p-4 rounded-2xl shadow-sm border border-emerald-100">
+                <div>
+                    <h2 class="text-lg font-bold text-emerald-900">ගුරු පාලක පුවරුව</h2>
+                    <p class="text-xs text-slate-500">නව ගෙදර වැඩ එකතු කිරීම සහ ළමුන්ගේ ප්‍රගතිය පරීක්ෂා කිරීම</p>
+                </div>
+                <button onclick="logoutTeacher()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-sm font-semibold transition">
+                    පිටවන්න
+                </button>
+            </div>
+
+            <!-- Add New Homework Form -->
+            <div class="bg-white rounded-2xl shadow-md p-5 border border-emerald-100">
+                <h3 class="text-md font-bold text-emerald-900 mb-4">➕ නව PDF ගෙදර වැඩක් ලබා දෙන්න</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">ශ්‍රේණිය</label>
+                        <select id="hwGrade" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+                            <option value="6">6 ශ්‍රේණිය</option>
+                            <option value="7">7 ශ්‍රේණිය</option>
+                            <option value="8">8 ශ්‍රේණිය</option>
+                            <option value="9">9 ශ්‍රේණිය</option>
+                            <option value="10">10 ශ්‍රේණිය</option>
+                            <option value="11">11 ශ්‍රේණිය (O/L)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">පාඩම / මාතෘකාව</label>
+                        <input type="text" id="hwTitle" placeholder="උදා: වර්ගඵලය සහ පරිමිතිය - පත්‍රිකා 01" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">PDF ගොනුව තෝරන්න (උපරිම 3MB)</label>
+                        <input type="file" id="hwPdfFile" accept="application/pdf" class="w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">හෝ Google Drive PDF Link එකක් (විකල්ප)</label>
+                        <input type="url" id="hwPdfLink" placeholder="https://drive.google.com/..." class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-slate-700 mb-1">විශේෂ උපදෙස් (විකල්ප)</label>
+                    <input type="text" id="hwDesc" placeholder="උදා: ලබන සඳුදාට පෙර අභ්‍යාස පොතේ සම්පූර්ණ කරන්න." class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+                </div>
+
+                <button onclick="addHomework()" class="w-full sm:w-auto bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-6 py-2.5 rounded-xl transition">
+                    ගෙදර වැඩ පළ කරන්න
+                </button>
+            </div>
+
+            <!-- Teacher Submissions & Homework Management -->
+            <div class="bg-white rounded-2xl shadow-md p-5 border border-emerald-100">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
+                    <h3 class="text-md font-bold text-emerald-900">📋 ලබා දුන් ගෙදර වැඩ සහ සිසුන්ගේ ප්‍රගතිය</h3>
+                    <select id="teacherFilterGrade" onchange="renderTeacherDashboard()" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm">
+                        <option value="all">සියලුම ශ්‍රේණි</option>
+                        <option value="6">6 ශ්‍රේණිය</option>
+                        <option value="7">7 ශ්‍රේණිය</option>
+                        <option value="8">8 ශ්‍රේණිය</option>
+                        <option value="9">9 ශ්‍රේණිය</option>
+                        <option value="10">10 ශ්‍රේණිය</option>
+                        <option value="11">11 ශ්‍රේණිය</option>
+                    </select>
+                </div>
+
+                <div id="teacherHomeworkList" class="space-y-6">
+                    <!-- Dynamic Teacher Cards & Student Checklists will load here -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= PDF VIEWER MODAL ================= -->
+    <div id="pdfModal" class="hidden-section fixed inset-0 bg-black bg-opacity-75 z-50 flex flex-col">
+        <div class="bg-emerald-900 text-white px-4 py-3 flex justify-between items-center">
+            <h3 id="pdfModalTitle" class="font-bold text-sm sm:text-base truncate pr-4">PDF පත්‍රිකාව</h3>
+            <div class="flex items-center gap-2">
+                <button id="pdfModalDownloadBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg">
+                    ⬇️ බාගත කරන්න
+                </button>
+                <button onclick="closePdfModal()" class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg">
+                    ✕ වසන්න
+                </button>
+            </div>
+        </div>
+        <div id="pdfCanvasContainer" class="flex-grow overflow-y-auto p-4 flex flex-col items-center gap-4 bg-slate-800">
+            <!-- PDF Pages Render Here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-950 text-emerald-200 text-center py-4 text-xs mt-10">
+        <p>© 2026 ගණිතය - ධනංජය ගරුසිංහ | 0771450365</p>
+    </footer>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // Configure PDF.js worker
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+
+        // State Management (Using LocalStorage for standalone HTML reliability)
+        const TEACHER_PIN = "1234";
+        let homeworks = JSON.parse(localStorage.getItem("dg_homeworks")) || [];
+        let submissions = JSON.parse(localStorage.getItem("dg_submissions")) || [];
+
+        // Initialize Page
+        window.addEventListener("DOMContentLoaded", () => {
+            const savedName = localStorage.getItem("dg_student_name");
+            const savedGrade = localStorage.getItem("dg_student_grade");
+            if (savedName) document.getElementById("studentNameInput").value = savedName;
+            if (savedGrade) document.getElementById("studentGradeSelect").value = savedGrade;
+            renderStudentHomework();
+        });
+
+        // Tab Switching
+        function switchTab(tab) {
+            const studentSec = document.getElementById("studentSection");
+            const loginSec = document.getElementById("teacherLoginSection");
+            const dashSec = document.getElementById("teacherDashboardSection");
+            const btnStudent = document.getElementById("btnStudentTab");
+            const btnTeacher = document.getElementById("btnTeacherTab");
+
+            if (tab === "student") {
+                studentSec.classList.remove("hidden-section");
+                loginSec.classList.add("hidden-section");
+                dashSec.classList.add("hidden-section");
+
+                btnStudent.classList.add("bg-emerald-600", "text-white");
+                btnStudent.classList.remove("text-emerald-200");
+                btnTeacher.classList.remove("bg-emerald-600", "text-white");
+                btnTeacher.classList.add("text-emerald-200");
+                renderStudentHomework();
+            } else {
+                studentSec.classList.add("hidden-section");
+                btnTeacher.classList.add("bg-emerald-600", "text-white");
+                btnTeacher.classList.remove("text-emerald-200");
+                btnStudent.classList.remove("bg-emerald-600", "text-white");
+                btnStudent.classList.add("text-emerald-200");
+
+                if (sessionStorage.getItem("dg_teacher_logged") === "true") {
+                    loginSec.classList.add("hidden-section");
+                    dashSec.classList.remove("hidden-section");
+                    renderTeacherDashboard();
+                } else {
+                    loginSec.classList.remove("hidden-section");
+                    dashSec.classList.add("hidden-section");
+                }
+            }
+        }
+
+        // Teacher Authentication
+        function verifyTeacherPin() {
+            const pin = document.getElementById("teacherPinInput").value;
+            const err = document.getElementById("pinErrorMsg");
+            if (pin === TEACHER_PIN) {
+                sessionStorage.setItem("dg_teacher_logged", "true");
+                err.classList.add("hidden-section");
+                document.getElementById("teacherPinInput").value = "";
+                switchTab("teacher");
+            } else {
+                err.classList.remove("hidden-section");
+            }
+        }
+
+        function logoutTeacher() {
+            sessionStorage.removeItem("dg_teacher_logged");
+            switchTab("student");
+        }
+
+        // Save Student Info Locally
+        function saveStudentName() {
+            const name = document.getElementById("studentNameInput").value.trim();
+            localStorage.setItem("dg_student_name", name);
+            renderStudentHomework();
+        }
+
+        // Add New Homework (Teacher)
+        function addHomework() {
+            const grade = document.getElementById("hwGrade").value;
+            const title = document.getElementById("hwTitle").value.trim();
+            const desc = document.getElementById("hwDesc").value.trim();
+            const pdfLink = document.getElementById("hwPdfLink").value.trim();
+            const fileInput = document.getElementById("hwPdfFile");
+
+            if (!title) {
+                alert("කරුණාකර පාඩමේ මාතෘකාව ඇතුළත් කරන්න.");
+                return;
+            }
+
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                if (file.size > 3 * 1024 * 1024) {
+                    alert("ගොනුව 3MB ට වඩා විශාලයි. කරුණාකර Google Drive Link එකක් භාවිතා කරන්න.");
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    saveHomeworkRecord(grade, title, desc, e.target.result, file.name, pdfLink);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                saveHomeworkRecord(grade, title, desc, null, null, pdfLink);
+            }
+        }
+
+        function saveHomeworkRecord(grade, title, desc, pdfData, pdfName, pdfLink) {
+            const newHw = {
+                id: "hw_" + Date.now(),
+                grade: grade,
+                title: title,
+                desc: desc,
+                pdfData: pdfData,
+                pdfName: pdfName || (title + ".pdf"),
+                pdfLink: pdfLink,
+                date: new Date().toLocaleDateString("si-LK")
+            };
+
+            homeworks.unshift(newHw);
+            try {
+                localStorage.setItem("dg_homeworks", JSON.stringify(homeworks));
+                alert("ගෙදර වැඩ පත්‍රිකාව සාර්ථකව පළ කරන ලදී!");
+                document.getElementById("hwTitle").value = "";
+                document.getElementById("hwDesc").value = "";
+                document.getElementById("hwPdfLink").value = "";
+                document.getElementById("hwPdfFile").value = "";
+                renderTeacherDashboard();
+            } catch (err) {
+                homeworks.shift();
+                alert("Browser ගබඩා ඉඩ ප්‍රමාණවත් නොවේ. කුඩා PDF ගොනුවක් හෝ Google Drive Link එකක් භාවිතා කරන්න.");
+            }
+        }
+
+        // Render Student Homework Cards
+        function renderStudentHomework() {
+            const selectedGrade = document.getElementById("studentGradeSelect").value;
+            localStorage.setItem("dg_student_grade", selectedGrade);
+            const studentName = document.getElementById("studentNameInput").value.trim().toLowerCase();
+            const container = document.getElementById("studentHomeworkList");
+
+            const filtered = homeworks.filter(h => h.grade === selectedGrade);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500">
+                        ${selectedGrade} ශ්‍රේණිය සඳහා දැනට ගෙදර වැඩ ලබා දී නොමැත.
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(hw => {
+                const isCompleted = studentName && submissions.some(
+                    s => s.hwId === hw.id && s.studentName.toLowerCase() === studentName
+                );
+
+                let pdfButtons = "";
+                if (hw.pdfData) {
+                    pdfButtons = `
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <button onclick="viewPdf('${hw.id}')" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl transition">
+                                📄 PDF බලන්න
+                            </button>
+                            <button onclick="downloadPdf('${hw.id}')" class="px-3.5 py-2 bg-slate-700 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl transition">
+                                ⬇️ PDF බාගත කරන්න
+                            </button>
+                        </div>`;
+                } else if (hw.pdfLink) {
+                    pdfButtons = `
+                        <div class="mt-3">
+                            <a href="${hw.pdfLink}" target="_blank" class="inline-block px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl transition">
+                                🔗 PDF පත්‍රිකාව විවෘත කරන්න
+                            </a>
+                        </div>`;
+                }
+
+                return `
+                    <div class="bg-white rounded-2xl shadow-sm p-5 border ${isCompleted ? 'border-emerald-400 bg-emerald-50/40' : 'border-slate-200'}">
+                        <div class="flex justify-between items-start gap-2">
+                            <div>
+                                <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">
+                                    ${hw.grade} ශ්‍රේණිය | ${hw.date}
+                                </span>
+                                <h4 class="text-base sm:text-lg font-bold text-slate-900">${hw.title}</h4>
+                                ${hw.desc ? `<p class="text-sm text-slate-600 mt-1">${hw.desc}</p>` : ""}
+                            </div>
+                            ${isCompleted ? `<span class="text-emerald-600 font-bold text-xl bg-emerald-100 px-3 py-1 rounded-full">✓ අවසන්</span>` : ""}
+                        </div>
+
+                        ${pdfButtons}
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex justify-end">
+                            ${isCompleted 
+                                ? `<button disabled class="px-5 py-2.5 bg-emerald-600 text-white text-sm font-bold rounded-xl cursor-default">
+                                    ✓ ගෙදර වැඩ අවසන් කර ඇත
+                                   </button>`
+                                : `<button onclick="markHomeworkDone('${hw.id}')" class="w-full sm:w-auto px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-bold rounded-xl transition">
+                                    මම ගෙදර වැඩ අවසන් කළා ✓
+                                   </button>`
+                            }
+                        </div>
+                    </div>`;
+            }).join("");
+        }
+
+        // Student Marks Homework Done
+        function markHomeworkDone(hwId) {
+            const rawName = document.getElementById("studentNameInput").value.trim();
+            if (!rawName) {
+                alert("කරුණාකර පළමුව ඉහළ කොටුවේ ඔබේ නම ටයිප් කරන්න!");
+                document.getElementById("studentNameInput").focus();
+                return;
+            }
+
+            const alreadyExists = submissions.some(
+                s => s.hwId === hwId && s.studentName.toLowerCase() === rawName.toLowerCase()
+            );
+
+            if (!alreadyExists) {
+                submissions.unshift({
+                    id: "sub_" + Date.now(),
+                    hwId: hwId,
+                    studentName: rawName,
+                    time: new Date().toLocaleString("si-LK")
+                });
+                localStorage.setItem("dg_submissions", JSON.stringify(submissions));
+            }
+            renderStudentHomework();
+        }
+
+        // Render Teacher Dashboard
+        function renderTeacherDashboard() {
+            const filterGrade = document.getElementById("teacherFilterGrade").value;
+            const container = document.getElementById("teacherHomeworkList");
+
+            const filtered = filterGrade === "all" 
+                ? homeworks 
+                : homeworks.filter(h => h.grade === filterGrade);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">තවමත් ගෙදර වැඩ ඇතුළත් කර නොමැත.</p>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(hw => {
+                const hwSubs = submissions.filter(s => s.hwId === hw.id);
+
+                const studentRows = hwSubs.length > 0 
+                    ? hwSubs.map((sub, idx) => `
+                        <tr class="border-b border-slate-100">
+                            <td class="py-2 px-3 text-sm">${idx + 1}</td>
+                            <td class="py-2 px-3 text-sm font-semibold text-slate-800">${sub.studentName}</td>
+                            <td class="py-2 px-3 text-xs text-slate-500">${sub.time}</td>
+                            <td class="py-2 px-3 text-right">
+                                <span class="inline-block bg-emerald-100 text-emerald-800 font-bold text-xs px-2.5 py-1 rounded-full">✓ අවසන්</span>
+                            </td>
+                        </tr>`).join("")
+                    : `<tr><td colspan="4" class="py-4 text-center text-xs text-slate-400">තවමත් කිසිදු ශිෂ්‍යයෙකු සලකුණු කර නොමැත.</td></tr>`;
+
+                return `
+                    <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
+                            <div>
+                                <span class="text-xs font-bold bg-emerald-800 text-white px-2.5 py-0.5 rounded-full">${hw.grade} ශ්‍රේණිය</span>
+                                <span class="text-xs text-slate-500 ml-2">${hw.date}</span>
+                                <h4 class="text-base font-bold text-slate-900 mt-1">${hw.title}</h4>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="shareToWhatsApp('${hw.id}')" class="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-lg transition">
+                                    📲 WhatsApp වෙත යවන්න
+                                </button>
+                                <button onclick="deleteHomework('${hw.id}')" class="px-3 py-1.5 bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold rounded-lg transition">
+                                    🗑️ මකන්න
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden mt-3">
+                            <div class="bg-emerald-900 text-white px-3 py-2 text-xs font-bold flex justify-between">
+                                <span>වැඩ අවසන් කළ සිසුන්ගේ නාමලේඛනය</span>
+                                <span>මුළු සංඛ්‍යාව: ${hwSubs.length}</span>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-100 text-slate-600 text-xs">
+                                            <th class="py-2 px-3">#</th>
+                                            <th class="py-2 px-3">ශිෂ්‍යයාගේ නම</th>
+                                            <th class="py-2 px-3">වේලාව</th>
+                                            <th class="py-2 px-3 text-right">තත්ත්වය</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${studentRows}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join("");
+        }
+
+        // Share Homework via WhatsApp
+        function shareToWhatsApp(hwId) {
+            const hw = homeworks.find(h => h.id === hwId);
+            if (!hw) return;
+
+            const appUrl = window.location.href;
+            const message = `*ගණිතය - ධනංජය ගරුසිංහ (0771450365)*\n\n` +
+                            `📚 *${hw.grade} ශ්‍රේණිය - ගෙදර වැඩ*\n` +
+                            `📝 මාතෘකාව: ${hw.title}\n` +
+                            (hw.desc ? `📌 උපදෙස්: ${hw.desc}\n` : "") +
+                            `\nපහත සබැඳියෙන් පිවිස PDF පත්‍රිකාව ලබාගෙන, වැඩ අවසන් කළ පසු ඔබේ නම ඇතුළත් කර සලකුණු (✓) කරන්න:\n${appUrl}`;
+
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, "_blank");
+        }
+
+        // Delete Homework
+        function deleteHomework(hwId) {
+            if (confirm("මෙම ගෙදර වැඩ පත්‍රිකාව සහ එහි සිසුන්ගේ සටහන් මකා දැමීමට අවශ්‍යද?")) {
+                homeworks = homeworks.filter(h => h.id !== hwId);
+                submissions = submissions.filter(s => s.hwId !== hwId);
+                localStorage.setItem("dg_homeworks", JSON.stringify(homeworks));
+                localStorage.setItem("dg_submissions", JSON.stringify(submissions));
+                renderTeacherDashboard();
+            }
+        }
+
+        // Direct PDF Download Function (Blob Method for Mobile & Desktop)
+        function downloadPdf(hwId) {
+            const hw = homeworks.find(h => h.id === hwId);
+            if (!hw || !hw.pdfData) return;
+
+            try {
+                const byteCharacters = atob(hw.pdfData.split(',')[1]);
+                const byteNumbers = new Array(byteCharacters.length);
+                for (let i = 0; i < byteCharacters.length; i++) {
+                    byteNumbers[i] = byteCharacters.charCodeAt(i);
+                }
+                const byteArray = new Uint8Array(byteNumbers);
+                const blob = new Blob([byteArray], { type: 'application/pdf' });
+                const blobUrl = URL.createObjectURL(blob);
+
+                const link = document.createElement('a');
+                link.href = blobUrl;
+                link.download = hw.pdfName || 'homework.pdf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+            } catch (e) {
+                alert("PDF බාගත කිරීමේදී දෝෂයක් ඇති විය.");
+            }
+        }
+
+        // In-App PDF Viewer using PDF.js
+        async function viewPdf(hwId) {
+            const hw = homeworks.find(h => h.id === hwId);
+            if (!hw || !hw.pdfData) return;
+
+            const modal = document.getElementById("pdfModal");
+            const container = document.getElementById("pdfCanvasContainer");
+            const titleEl = document.getElementById("pdfModalTitle");
+            const dlBtn = document.getElementById("pdfModalDownloadBtn");
+
+            titleEl.textContent = hw.title;
+            dlBtn.onclick = () => downloadPdf(hwId);
+            container.innerHTML = `<p class="text-white text-sm mt-10">PDF පත්‍රිකාව පූරණය වෙමින් පවතී...</p>`;
+            modal.classList.remove("hidden-section");
+
+            try {
+                const pdfData = atob(hw.pdfData.split(',')[1]);
+                const loadingTask = pdfjsLib.getDocument({ data: pdfData });
+                const pdf = await loadingTask.promise;
+                container.innerHTML = "";
+
+                for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                    const page = await pdf.getPage(pageNum);
+                    const viewport = page.getViewport({ scale: 1.4 });
+                    const canvas = document.createElement("canvas");
+                    const context = canvas.getContext("2d");
+                    canvas.height = viewport.height;
+                    canvas.width = viewport.width;
+                    canvas.className = "max-w-full h-auto rounded-lg shadow-lg bg-white";
+
+                    container.appendChild(canvas);
+                    await page.render({ canvasContext: context, viewport: viewport }).promise;
+                }
+            } catch (error) {
+                container.innerHTML = `<p class="text-red-400 text-sm mt-10">PDF පෙන්වීමට නොහැකි විය. ඉහළ ඇති 'බාගත කරන්න' බොත්තම භාවිතා කරන්න.</p>`;
+            }
+        }
+
+        function closePdfModal() {
+            document.getElementById("pdfModal").classList.add("hidden-section");
+            document.getElementById("pdfCanvasContainer").innerHTML = "";
+        }
+    </script>
+</body>
+</html>
